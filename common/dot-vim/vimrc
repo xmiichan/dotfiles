@@ -39,6 +39,9 @@ set mouse=a                    " mouse support
 set relativenumber             " relative line numbers
 set re=0                       " don't use old regex engine
 set scrolloff=8                " keep 8 lines while scrolling
+if exists('+pumborder')
+    set scrolloffpad=1         " ... also at the ends
+endif
 set updatetime=100             " update every 100ms
 set ttimeoutlen=50             " quicker exit insert mode with esc
 set expandtab                  " tab expands into spaces
