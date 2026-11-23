@@ -17,6 +17,15 @@ nnoremap <buffer><silent> <leader>c :center<cr>
 nnoremap <buffer><silent> <leader>< :left<cr>
 nnoremap <buffer><silent> <leader>> :right<cr>
 
+inoremap <buffer><silent> <c-b> <c-v><c-b>
+inoremap <buffer><silent> <c-y> <c-v><c-y>
+inoremap <buffer><silent> <c-u> <c-v><c-u>
+" inoremap <buffer><silent> <c-x> <c-v><c-x>
+xmap <buffer><silent> <c-b> S<c-b>
+xmap <buffer><silent> <c-y> S<c-y>
+xmap <buffer><silent> <c-u> S<c-u>
+xmap <buffer><silent> <c-x> S<c-x>
+
 " break undo after punctuation
 for ch in ['.', '!', '?', ',', ';', ':']
     execute 'inoremap <buffer> ' . ch . ' ' . ch . '<C-g>u'
