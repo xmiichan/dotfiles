@@ -161,8 +161,26 @@ function! s:FormatExpr() abort
         \ {'end_lnum': l:last, 'types': [s:prop]}))
         call prop_remove({'type': s:prop, 'all': 1}, v:lnum, l:last)
         unlet! w:manuscript_view
+        let l:pending = get(b:, 'manuscript_pending', [v:lnum, l:last])
+        let b:manuscript_pending =
+            \ [min([l:pending[0], v:lnum]), max([l:pending[1], l:last])]
     endif
     return 1
+endfunction
+
+function! s:RenderPending() abort
+    if !exists('b:manuscript_pending')
+        return
+    endif
+    let [l:first, l:last] = b:manuscript_pending
+    unlet b:manuscript_pending
+    let l:last = min([l:last + 1, line('$')])
+    call prop_remove({'type': s:prop, 'all': 1}, l:first, l:last)
+    for l:lnum in range(l:first, l:last)
+        if l:lnum != line('.')
+            call s:JustifyLine(l:lnum)
+        endif
+    endfor
 endfunction
 
 setlocal formatexpr=s:FormatExpr()
@@ -171,4 +189,5 @@ augroup manuscript_justify
     autocmd! * <buffer>
     autocmd BufWinEnter,CursorMoved,TextChanged,InsertLeave <buffer>
         \ call s:Refresh()
+    autocmd TextChangedI <buffer> call s:RenderPending()
 augroup END

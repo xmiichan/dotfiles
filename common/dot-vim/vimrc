@@ -373,7 +373,7 @@ augroup goyo_limelight
 augroup END
 nnoremap <silent> <leader>G
     \ :execute exists('#goyo') ? 'Goyo!'
-    \ : &textwidth ? 'Goyo ' . &textwidth : 'Goyo'<cr>
+    \ : &textwidth ? 'Goyo ' . (&textwidth + 1) : 'Goyo'<cr>
 
 " fugitive
 function! s:FugitiveResolve() abort
