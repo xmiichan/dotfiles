@@ -50,8 +50,6 @@
        "emacs" (or (getenv "XDG_RUNTIME_DIR") (getenv "TMPDIR"))))
 (unless (server-running-p)
   (server-start))
-(add-hook 'server-after-make-frame-hook
-          (lambda () (select-frame-set-input-focus (selected-frame))))
 
 (setq my/backup-mode-line mode-line-format)
 
@@ -60,13 +58,27 @@
 (setopt mode-line-compact 'long)
 
 ;; ui cleanup
-(tool-bar-mode -1)
 (menu-bar-mode -1)
-(scroll-bar-mode -1)
 
 (setq mode-line-collapse-minor-modes nil)
 
-;; fonts and theme
+(unless standard-display-table
+  (setq standard-display-table (make-display-table)))
+(set-display-table-slot standard-display-table 'vertical-border ?│)
+
+;; terminal
+(setopt xterm-tmux-extra-capabilities '(modifyOtherKeys setSelection))
+(xterm-mouse-mode 1)
+(tty-tip-mode 1)
+
+;; gui
+(tool-bar-mode -1)
+(when (display-graphic-p)
+  (scroll-bar-mode -1))
+
+(add-hook 'server-after-make-frame-hook
+          (lambda () (select-frame-set-input-focus (selected-frame))))
+
 (setq default-frame-alist
       '((font . "Sarasa Fixed J-16")
         (ns-appearance . dark)
@@ -77,15 +89,15 @@
  '(fixed-pitch-serif ((t (:family "Sarasa Fixed Slab J"))))
  '(variable-pitch ((t (:family "Sarasa UI J")))))
 
-(use-package gruber-darker-theme
-  :ensure t
-  :config
-  (load-theme 'gruber-darker :no-confirm))
-
-;; macos keys
 (when (eq system-type 'darwin)
   (setq ns-command-modifier 'meta
         ns-right-option-modifier nil))
+
+;; theme
+(use-package tron-legacy-theme
+  :ensure t
+  :config
+  (load-theme 'tron-legacy :no-confirm))
 
 ;; disable annoyances
 (setq use-dialog-box nil
@@ -256,7 +268,7 @@
 (use-package git-gutter
   :ensure t
   :config
-  (git-gutter-mode +1)
+  (git-gutter-mode +1) [O]
   :custom
   (git-gutter:added-sign "│")
   (git-gutter:modified-sign "│")
@@ -265,7 +277,7 @@
 (use-package avy
   :ensure t
   :bind
-  (("C-'" . #'avy-goto-char-timer)))
+  (("M-'" . #'avy-goto-char-timer)))
 
 (use-package anzu
   :ensure t
@@ -275,12 +287,23 @@
   (([remap query-replace] . #'anzu-query-replace)
    ([remap query-replace-regexp] . #'anzu-query-replace-regexp)))
 
+(use-package dtrt-indent
+  :ensure t
+  :config
+  (dtrt-indent-global-mode 1))
+
+;; spelling
+(use-package jinx
+  :ensure t
+  :hook (text-mode . jinx-mode)
+  :bind (("C-c s" . jinx-correct)
+         ("C-c $" . jinx-languages)))
+
 ;; org mode fun
 (use-package org
   :ensure t
   :hook
   ((org-mode . org-indent-mode)
-   (org-mode . flyspell-mode)
    (org-mode . visual-line-mode)
    (org-mode . (lambda ()
                  (hl-line-mode -1)
@@ -291,6 +314,19 @@
   :after (org)
   :config
   (global-org-modern-mode 1))
+
+;; manuscripts
+(use-package olivetti
+  :ensure t)
+
+(use-package manuscript-mode
+  :load-path "lisp"
+  :mode "\\.ws\\'"
+  :hook
+  ((manuscript-mode . (lambda ()
+                       (display-line-numbers-mode -1)
+                       (setq-local corfu-auto nil)
+                       (olivetti-mode 1)))))
 
 (load (expand-file-name "local.el" user-emacs-directory) :no-error :no-message)
 
