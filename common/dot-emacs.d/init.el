@@ -60,7 +60,8 @@
 ;; ui cleanup
 (menu-bar-mode -1)
 
-(setq mode-line-collapse-minor-modes nil)
+(setq mode-line-collapse-minor-modes
+      '(dtrt-indent-mode anzu-mode which-key-mode eldoc-mode olivetti-mode))
 
 (unless standard-display-table
   (setq standard-display-table (make-display-table)))
@@ -140,6 +141,8 @@
 (global-auto-revert-mode 1)
 (which-key-mode 1)
 (repeat-mode 1)
+
+(global-set-key (kbd "C-M-l") #'mode-line-other-buffer)
 
 (setq dired-create-destination-dirs 'ask
       dired-create-destination-dirs-on-trailing-dirsep t
@@ -326,6 +329,7 @@
   ((manuscript-mode . (lambda ()
                        (display-line-numbers-mode -1)
                        (setq-local corfu-auto nil)
+                       (hl-line-mode -1)
                        (olivetti-mode 1)))))
 
 (load (expand-file-name "local.el" user-emacs-directory) :no-error :no-message)
