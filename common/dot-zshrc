@@ -185,9 +185,10 @@ _have fdfind && alias fd=fdfind
 _have tmux && alias ta="tmux attach"
 _have vim && alias vi=vim
 _have jaq && alias jq=jaq
+_have emacsclient && alias emacs='emacsclient -t -a ""' && alias em=emacs
 
 alias e="$EDITOR"
-alias se="sudo $EDITOR"
+alias se="sudo -e"
 
 # have make find makefiles up the tree
 _have make && make() {
