@@ -2,6 +2,8 @@
 
 (setq warning-suppress-log-types '((files missing-lexbind-cookie)))
 
+(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+
 ;; setup package management
 (package-initialize)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
@@ -51,11 +53,25 @@
 (unless (server-running-p)
   (server-start))
 
-(setq my/backup-mode-line mode-line-format)
-
+;; mode line
 (setq-default mode-line-format
-	      my/backup-mode-line)
-(setopt mode-line-compact 'long)
+              '("%e" mode-line-front-space
+                mode-line-mule-info
+                mode-line-client
+                mode-line-modified
+                mode-line-remote
+                " "
+                mode-line-buffer-identification
+                "  "
+                mode-line-position
+                (project-mode-line project-mode-line-format)
+                (vc-mode vc-mode)
+                mode-line-format-right-align
+                mode-line-modes
+                mode-line-misc-info
+                mode-line-end-spaces))
+(setopt mode-line-compact 'long
+        project-mode-line t)
 
 ;; ui cleanup
 (menu-bar-mode -1)
@@ -69,6 +85,8 @@
 
 ;; terminal
 (setopt xterm-tmux-extra-capabilities '(modifyOtherKeys setSelection))
+(setopt xterm-set-window-title t)
+(setq frame-title-format '("Emacs %+ %b"))
 (xterm-mouse-mode 1)
 (tty-tip-mode 1)
 
@@ -164,10 +182,12 @@
 ;; project stuff
 (setq project-vc-extra-root-markers '(".project"))
 
-(use-package project-tab-groups
-  :ensure t
-  :config
-  (project-tab-groups-mode 1))
+(dolist (name '("*scratch*" "*Messages*"))
+  (when-let* ((buffer (get-buffer name)))
+    (with-current-buffer buffer
+      (setq default-directory "~/"))))
+
+(global-set-key (kbd "C-x ,") #'project-switch-to-buffer)
 
 ;; treesitter
 (setopt treesit-enabled-modes t)
@@ -332,5 +352,7 @@
                        (hl-line-mode -1)
                        (olivetti-mode 1)))))
 
-(load (expand-file-name "local.el" user-emacs-directory) :no-error :no-message)
+;; mail
+(require 'my-mail)
 
+(load (expand-file-name "local.el" user-emacs-directory) :no-error :no-message)
