@@ -322,6 +322,14 @@
   :bind (("C-c s" . jinx-correct)
          ("C-c $" . jinx-languages)))
 
+;; csv
+(use-package csv-mode
+  :ensure t
+  :hook
+  ((csv-mode . csv-align-mode)
+   (csv-mode . csv-header-line))
+  :custom (csv-align-max-width 60))
+
 ;; org mode fun
 (use-package org
   :ensure t
