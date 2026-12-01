@@ -269,8 +269,21 @@
   :hook
   ((emacs-lisp-mode lisp-mode lisp-interaction-mode) . enable-paredit-mode)
   :config
+  ;; make keys work in terminal
   (keymap-unset paredit-mode-map "M-s" t)
-  (keymap-set paredit-mode-map "M-D" #'paredit-splice-sexp))
+  (keymap-set paredit-mode-map "M-D" #'paredit-splice-sexp)
+  (keymap-set paredit-mode-map "C-c <right>" #'paredit-forward-slurp-sexp)
+  (keymap-set paredit-mode-map "C-c M-<left>" #'paredit-backward-slurp-sexp)
+  (keymap-set paredit-mode-map "C-c <left>" #'paredit-forward-barf-sexp)
+  (keymap-set paredit-mode-map "C-c M-<right>" #'paredit-backward-barf-sexp)
+  (keymap-set paredit-mode-map "C-c <up>" #'paredit-splice-sexp-killing-backward)
+  (keymap-set paredit-mode-map "C-c <down>" #'paredit-splice-sexp-killing-forward)
+  (defvar-keymap paredit-slurp-barf-repeat-map
+    :repeat t
+    "<right>" #'paredit-forward-slurp-sexp
+    "M-<left>" #'paredit-backward-slurp-sexp
+    "<left>" #'paredit-forward-barf-sexp
+    "M-<right>" #'paredit-backward-barf-sexp))
 
 (use-package multiple-cursors
   :ensure t
