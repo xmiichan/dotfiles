@@ -1,7 +1,5 @@
 ;; -*- lexical-binding: t; -*-
 
-(setq warning-suppress-log-types '((files missing-lexbind-cookie)))
-
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 
 ;; setup package management
@@ -250,12 +248,23 @@
   :ensure t
   :custom
   (corfu-cycle t)
-  (corfu-auto t)
+  (corfu-auto nil)
   (corfu-auto-delay 0.2)
   :init
   (global-corfu-mode)
   (corfu-history-mode)
   (corfu-popupinfo-mode))
+
+(autoload 'dabbrev-capf "dabbrev")
+
+(defun my/dabbrev-without-comments ()
+  (unless (nth 8 (syntax-ppss))
+    (dabbrev-capf)))
+
+(add-hook 'prog-mode-hook
+          (lambda ()
+            (add-hook 'completion-at-point-functions
+                      #'my/dabbrev-without-comments 90 t)))
 
 (use-package helpful
   :ensure t
