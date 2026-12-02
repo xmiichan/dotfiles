@@ -124,6 +124,7 @@
       inhibit-startup-message t
       display-line-numbers-type 'visual
       tab-always-indent 'complete)
+(setq-default indent-tabs-mode nil)
 
 ;; make sure ESC ESC ESC doesn't close splits
 (advice-add #'keyboard-escape-quit :around
