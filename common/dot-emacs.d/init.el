@@ -52,6 +52,7 @@
   (server-start))
 
 ;; mode line
+(column-number-mode 1)
 (setq-default mode-line-format
               '("%e" mode-line-front-space
                 mode-line-mule-info
@@ -379,6 +380,7 @@
   :hook
   ((manuscript-mode . (lambda ()
                        (display-line-numbers-mode -1)
+                       (electric-indent-local-mode -1 )
                        (setq-local corfu-auto nil)
                        (hl-line-mode -1)
                        (olivetti-mode 1)))))
