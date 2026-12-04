@@ -58,9 +58,6 @@ for p in $MY_PATH_DIRS; do
 done
 unset MY_PATH_DIRS
 
-if (( $+commands[emacsclient] )); then
-    export EDITOR="emacsclient -t"
-    export ALTERNATE_EDITOR=""
-elif (( $+commands[vim] )); then
+if (( $+commands[vim] )); then
     export EDITOR=vim
 fi
