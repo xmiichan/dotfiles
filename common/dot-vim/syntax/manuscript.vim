@@ -13,9 +13,9 @@ syn region msItalic matchgroup=msDelimiter
 syn region msBold matchgroup=msDelimiter
     \ start="\%x02" end="\%x02"
     \ concealends contains=@msInline
-" ^U underline
+" ^S underline
 syn region msUnderline matchgroup=msDelimiter
-    \ start="\%x15" end="\%x15"
+    \ start="\%x13" end="\%x13"
     \ concealends contains=@msInline
 " ^X strikethrough
 syn region msStrikethrough matchgroup=msDelimiter

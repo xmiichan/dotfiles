@@ -19,12 +19,16 @@ nnoremap <buffer><silent> <leader>> :right<cr>
 
 inoremap <buffer><silent> <c-b> <c-v><c-b>
 inoremap <buffer><silent> <c-y> <c-v><c-y>
-inoremap <buffer><silent> <c-u> <c-v><c-u>
+inoremap <buffer><silent> <c-s> <c-v><c-s>
 " inoremap <buffer><silent> <c-x> <c-v><c-x>
-xmap <buffer><silent> <c-b> S<c-b>
-xmap <buffer><silent> <c-y> S<c-y>
-xmap <buffer><silent> <c-u> S<c-u>
-xmap <buffer><silent> <c-x> S<c-x>
+
+" these need vim-surround to function
+if exists('g:loaded_surround')
+    xmap <buffer><silent> <c-b> S<c-b>
+    xmap <buffer><silent> <c-y> S<c-y>
+    xmap <buffer><silent> <c-s> S<c-s>
+    xmap <buffer><silent> <c-x> S<c-x>
+endif
 
 " break undo after punctuation
 for ch in ['.', '!', '?', ',', ';', ':']
@@ -37,7 +41,7 @@ command! -buffer -range Center <line1>,<line2>center
 function! s:YankJoined() abort
     let l:text = ''
     for l:line in v:event.regcontents
-        let l:line = substitute(l:line, '[\x02\x15\x18\x19]', '', 'g')
+        let l:line = substitute(l:line, '[\x02\x13\x18\x19]', '', 'g')
         let l:text .= trim(l:line) . (l:line =~# ' $' ? ' ' : "\n")
     endfor
     let l:text = trim(l:text, " \n", 2)
@@ -147,6 +151,7 @@ function! s:Render(first, last) abort
 endfunction
 
 function! s:Refresh() abort
+    unlet! b:manuscript_pending
     let l:view = [line('w0'), line('w$'), b:changedtick, &textwidth]
     if get(w:, 'manuscript_view', []) ==# l:view
         return
@@ -190,4 +195,18 @@ augroup manuscript_justify
     autocmd BufWinEnter,CursorMoved,TextChanged,InsertLeave <buffer>
         \ call s:Refresh()
     autocmd TextChangedI <buffer> call s:RenderPending()
+augroup END
+
+function! s:RefreshWindows() abort
+    for l:winid in gettabinfo(tabpagenr())[0].windows
+        if getbufvar(winbufnr(l:winid), '&filetype') ==# 'manuscript'
+            call win_execute(l:winid,
+                \ 'call ' . expand('<SID>') . 'Refresh()')
+        endif
+    endfor
+endfunction
+
+augroup manuscript_scroll
+    autocmd!
+    autocmd WinScrolled,WinResized * call s:RefreshWindows()
 augroup END
