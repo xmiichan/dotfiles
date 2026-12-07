@@ -366,14 +366,25 @@ let g:gitgutter_sign_modified_removed = '┃-'
 " goyo/limelight
 let g:limelight_conceal_ctermfg = 'grey'
 let g:limelight_conceal_guifg = 'grey'
+
+function! s:goyo_enter()
+    Limelight
+    set nocursorline
+endfunction
+
+function! s:goyo_leave()
+    Limelight!
+    set cursorline
+endfunction
+
 augroup goyo_limelight
     autocmd!
-    autocmd User GoyoEnter Limelight
-    autocmd User GoyoLeave Limelight!
+    autocmd User GoyoEnter nested call <SID>goyo_enter()
+    autocmd User GoyoLeave nested call <SID>goyo_leave()
 augroup END
 nnoremap <silent> <leader>G
     \ :execute exists('#goyo') ? 'Goyo!'
-    \ : &textwidth ? 'Goyo ' . (&textwidth + 1) : 'Goyo'<cr>
+    \ : &textwidth ? 'Goyo ' . (&textwidth + 2) : 'Goyo'<cr>
 
 " fugitive
 function! s:FugitiveResolve() abort
