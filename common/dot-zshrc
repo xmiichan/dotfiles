@@ -175,6 +175,8 @@ alias ll="ls -hla"
 alias ducks="du -cksh *"
 alias untar='tar -xvf'
 alias h="history"
+alias c="clear"
+alias b="cd - && ll && pwd"
 
 _have xclip && alias xc="xclip -selection c" && alias xp="xclip -o"
 _have wl-copy && alias xc=wl-copy && alias xp=wl-paste
@@ -184,6 +186,7 @@ _have xdg-open && alias open="xdg-open"
 _have fdfind && alias fd=fdfind
 _have tmux && alias ta="tmux attach"
 _have vim && alias vi=vim
+_have vifm && alias f=vifm
 _have jaq && alias jq=jaq
 _have emacsclient && alias emacs='emacsclient -t -a ""' && alias em=emacs
 
