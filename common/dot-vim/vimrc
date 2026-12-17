@@ -270,6 +270,9 @@ nnoremap <silent> <leader>ta <cmd>let &l:fo = &l:fo =~# 'a'
 
 " highlight yanked text
 function! s:HighlightYank()
+    if v:event.operator !=# 'y'
+        return
+    endif
     let l:start = getpos("'[")
     let l:end = getpos("']")
     if l:start[1] == l:end[1]
