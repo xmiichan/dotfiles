@@ -6,6 +6,9 @@ bind J tabnext
 bind K tabprev
 bind ' gobble 1 markjump
 unbind --mode=hint <Space>
+bind --mode=ex <C-n> ex.next_completion
+bind --mode=ex <C-p> ex.prev_completion
+bind --mode=ex <C-w> text.backward_kill_word
 
 " disabled nested hinting
 bind f hint -Jc a,area,button,input:not([type=hidden]),select,textarea,summary,label,[onclick],[role=button],[role=link],[role=tab],[role=menuitem],[role=checkbox],.expando-button -x a>[role=link],div.thing
