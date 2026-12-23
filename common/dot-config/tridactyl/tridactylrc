@@ -10,6 +10,12 @@ bind --mode=ex <C-n> ex.next_completion
 bind --mode=ex <C-p> ex.prev_completion
 bind --mode=ex <C-w> text.backward_kill_word
 
+bind / fillcmdline find
+bind <C-l> nohlsearch
+bind n findnext --search-from-view
+bind N findnext --search-from-view --reverse
+bind v js CSS.highlights.get("tridactyl-find-highlight-active")?.size ? (tri.excmds.findselect(), tri.excmds.clearsearchhighlight()) : tri.excmds.hint("-h")
+
 " go back in a new tab
 bind gH jsb browser.tabs.query({active: true, currentWindow: true}).then(([t]) => browser.tabs.duplicate(t.id, {active: false})).then(t => browser.tabs.goBack(t.id))
 bind gL jsb browser.tabs.query({active: true, currentWindow: true}).then(([t]) => browser.tabs.duplicate(t.id, {active: false})).then(t => browser.tabs.goForward(t.id))
